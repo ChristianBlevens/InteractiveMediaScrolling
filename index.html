@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Interactive Media Scrolling</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- UI Icons Layer -->
+  <div class="ui-layer">
+    <div class="ui-icon" data-icon="like" data-accent="#ff4d6d" style="left: 40px; top: 220px;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+    <div class="ui-icon" data-icon="search" data-accent="#a78bfa" style="left: 40px; top: 280px;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    </div>
+    <div class="ui-icon" data-icon="comment" data-accent="#4dabf7" style="left: 40px; top: 340px;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 6h-2V3H3v14l4-4h10v7h4V6zm-4 8H6l-2 2V5h14v9z"/></svg>
+    </div>
+    <div class="ui-icon" data-icon="share" data-accent="#69db7c" style="left: 40px; top: 400px;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+    </div>
+    <div class="ui-icon" data-icon="bookmark" data-accent="#ffd43b" style="left: 40px; top: 460px;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+    </div>
+    <!-- Snap preview ghost -->
+    <div class="snap-preview"></div>
+  </div>
+
+  <!-- Trash Zone -->
+  <div class="trash-zone">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+  </div>
+
+  <!-- Settings Button -->
+  <button class="settings-btn"><span>•••</span></button>
+
+  <!-- Settings Window -->
+  <div class="window window-settings hidden">
+    <div class="window-titlebar">
+      <span class="window-title">SETTINGS</span>
+      <button class="window-close">&times;</button>
+    </div>
+    <div class="window-content">
+      <button class="inventory-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"/></svg>
+        <span>UI Inventory</span>
+        <span class="inventory-badge hidden">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Inventory Window -->
+  <div class="window window-inventory hidden">
+    <div class="window-titlebar">
+      <span class="window-title">INVENTORY</span>
+      <button class="window-close">&times;</button>
+    </div>
+    <div class="window-content">
+      <div class="inventory-grid"></div>
+      <p class="inventory-empty hidden">All items equipped.</p>
+    </div>
+    <div class="window-footer">
+      <span class="equipped-count">5 / 5 equipped</span>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="cuboid.js"></script>
+</body>
+</html>
